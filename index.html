@@ -59,6 +59,19 @@
 
   <main id="top">
     <section class="hero-wrap">
+      <video
+        class="hero-bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="./assets/dereel-launch.jpg"
+        aria-hidden="true"
+      >
+        <source src="./assets/hero-bg.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-bg-scrim" aria-hidden="true"></div>
     <section class="hero container">
       <div class="hero-copy">
         <h1>Keep the people.<br />Lose the scroll.</h1>
@@ -72,6 +85,9 @@
           <a class="btn-primary" data-download-link href="https://github.com/Syed-Haseeb97/DeReel_instagram/releases/download/v0.3.0/DeReel-v0.3.0.apk">
             Download DeReel <span data-version-label>v0.3.0</span>
           </a>
+          <button class="btn-ghost" type="button" id="open-film-btn">
+            &#9654; Watch 21s film
+          </button>
           <button class="btn-ghost" type="button" id="open-qr-btn">
             Install via QR
           </button>
@@ -487,6 +503,25 @@
         <img id="qr-image" alt="QR code to download DeReel APK" width="220" height="220" />
       </div>
       <p class="qr-caption">Opens the direct download for <span data-version-label>v0.3.0</span> (<span data-size-label>1.8 MB</span>).</p>
+    </div>
+  </div>
+
+  <div class="qr-modal" id="film-modal" role="dialog" aria-modal="true" aria-labelledby="film-title" hidden>
+    <div class="qr-backdrop" id="film-backdrop"></div>
+    <div class="film-card">
+      <div class="qr-head">
+        <h3 id="film-title">DeReel Launch Film (0:21)</h3>
+        <button type="button" class="qr-close" id="close-film-btn" aria-label="Close launch video">&times;</button>
+      </div>
+      <video
+        id="film-video"
+        controls
+        playsinline
+        preload="none"
+        poster="./assets/dereel-launch.jpg"
+      >
+        <source src="./assets/dereel-launch.mp4" type="video/mp4" />
+      </video>
     </div>
   </div>
 

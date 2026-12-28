@@ -199,7 +199,36 @@
   openQrBtn?.addEventListener("click", openQr);
   closeQrBtn?.addEventListener("click", closeQr);
   qrBackdrop?.addEventListener("click", closeQr);
+
+  // Launch film cinema modal
+  const filmModal = document.getElementById("film-modal");
+  const openFilmBtn = document.getElementById("open-film-btn");
+  const closeFilmBtn = document.getElementById("close-film-btn");
+  const filmBackdrop = document.getElementById("film-backdrop");
+  const filmVideo = document.getElementById("film-video");
+
+  function openFilm() {
+    if (!filmModal) return;
+    filmModal.hidden = false;
+    closeFilmBtn?.focus();
+    filmVideo?.play?.().catch(() => {});
+  }
+
+  function closeFilm() {
+    if (!filmModal) return;
+    filmVideo?.pause?.();
+    filmModal.hidden = true;
+    openFilmBtn?.focus();
+  }
+
+  openFilmBtn?.addEventListener("click", openFilm);
+  closeFilmBtn?.addEventListener("click", closeFilm);
+  filmBackdrop?.addEventListener("click", closeFilm);
+
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && qrModal && !qrModal.hidden) closeQr();
+    if (event.key === "Escape") {
+      if (qrModal && !qrModal.hidden) closeQr();
+      if (filmModal && !filmModal.hidden) closeFilm();
+    }
   });
 })();
