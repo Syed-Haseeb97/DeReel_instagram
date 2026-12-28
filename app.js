@@ -1,52 +1,9 @@
 (() => {
   "use strict";
 
-  const PUBLIC_RELEASE_API =
-    "https://api.github.com/repos/Syed-Haseeb97/DeReel_instagram/releases/latest";
-
-  const tabButtons = document.querySelectorAll(".tab-btn");
-  const screens = document.querySelectorAll(".app-screen");
-
-  function showScreen(name) {
-    screens.forEach((screen) => {
-      screen.hidden = screen.dataset.screen !== name;
-    });
-    const tabKey = name === "locked-reel" ? "dms" : name;
-    tabButtons.forEach((btn) => {
-      const active = btn.dataset.tab === tabKey;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
-  }
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => showScreen(btn.dataset.tab));
-  });
-
-  document.querySelectorAll("[data-jump-screen]").forEach((el) => {
-    el.addEventListener("click", () => showScreen(el.dataset.jumpScreen));
-  });
-
-  // Locked Reel interactive joke
-  const trySwipeBtn = document.getElementById("try-swipe-btn");
-  const reelCard = document.getElementById("reel-demo-card");
-  const lockToast = document.getElementById("reel-lock-toast");
-  const quips = [
-    "Locked to this reel. Nice try.",
-    "Nope. Still just Maya's clip.",
-    "No rabbit hole behind this door.",
-  ];
-  let swipeAttempts = 0;
-
-  if (trySwipeBtn && reelCard && lockToast) {
-    trySwipeBtn.addEventListener("click", () => {
-      reelCard.classList.remove("nudge");
-      void reelCard.offsetWidth;
-      reelCard.classList.add("nudge");
-      lockToast.textContent = quips[swipeAttempts % quips.length];
-      swipeAttempts += 1;
-    });
-  }
+  const PUBLIC_REPO_API =
+    "https://api.github.com/repos/Syed-Haseeb97/DeReel_instagram";
+  const PUBLIC_RELEASE_API = `${PUBLIC_REPO_API}/releases/latest`;
 
   // Hydrate all version labels, APK size, date, SHA-256, links, and QR target.
   let activeDownloadUrl =
@@ -112,7 +69,6 @@
   }
 
   async function syncLatestRelease() {
-    // 1. Apply bundled latest.json immediately for instant paint.
     try {
       const localRes = await fetch("./latest.json", { cache: "no-store" });
       if (localRes.ok) applyReleaseMetadata(await localRes.json());
@@ -120,9 +76,6 @@
       // Static HTML defaults remain intact if offline.
     }
 
-    // 2. Fetch live GitHub Releases so any newly published v* tag updates every
-    //    version badge, file size, date, checksum, download link, and QR code
-    //    automatically — with zero website rebuild or redeploy required.
     try {
       const ghRes = await fetch(PUBLIC_RELEASE_API, {
         headers: { Accept: "application/vnd.github+json" },
@@ -156,7 +109,138 @@
     }
   }
 
+  async function syncStarCount() {
+    const countEl = document.getElementById("gh-star-count");
+    if (!countEl) return;
+    try {
+      const res = await fetch(PUBLIC_REPO_API, {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (!res.ok) return;
+      const repo = await res.json();
+      const stars = Number(repo?.stargazers_count);
+      if (Number.isFinite(stars) && stars > 0) {
+        countEl.textContent = stars.toLocaleString();
+        countEl.hidden = false;
+      }
+    } catch {
+      // Leave count badge hidden if offline or rate-limited.
+    }
+  }
+
   syncLatestRelease();
+  syncStarCount();
+
+  // Inline hero launch video controls + GPU/battery-friendly visibility pause
+  const heroVideo = document.getElementById("hero-film-video");
+  const playBtn = document.getElementById("film-toggle-play");
+  const muteBtn = document.getElementById("film-toggle-mute");
+  const muteLabel = document.getElementById("film-mute-label");
+  const progressBar = document.getElementById("film-progress-bar");
+  const iconPlay = playBtn?.querySelector(".icon-play");
+  const iconPause = playBtn?.querySelector(".icon-pause");
+  const iconMuted = muteBtn?.querySelector(".icon-muted");
+  const iconUnmuted = muteBtn?.querySelector(".icon-unmuted");
+
+  const prefersReducedMotion =
+    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches || false;
+  let userPaused = prefersReducedMotion;
+  let hasUnmutedOnce = false;
+  let videoInView = true;
+
+  function updateVideoUi() {
+    if (!heroVideo) return;
+    const paused = heroVideo.paused;
+    if (iconPlay && iconPause) {
+      iconPlay.hidden = !paused;
+      iconPause.hidden = paused;
+    }
+    playBtn?.setAttribute("aria-label", paused ? "Play video" : "Pause video");
+
+    const muted = heroVideo.muted;
+    if (iconMuted && iconUnmuted) {
+      iconMuted.hidden = !muted;
+      iconUnmuted.hidden = muted;
+    }
+    muteBtn?.setAttribute("aria-pressed", String(muted));
+    muteBtn?.setAttribute(
+      "aria-label",
+      muted ? "Unmute launch video" : "Mute launch video"
+    );
+    if (muteLabel) muteLabel.textContent = muted ? "Sound on" : "Mute";
+  }
+
+  function syncHeroPlayback() {
+    if (!heroVideo) return;
+    if (!userPaused && videoInView && !document.hidden) {
+      heroVideo.play?.().catch(() => {});
+    } else {
+      heroVideo.pause?.();
+    }
+    updateVideoUi();
+  }
+
+  function togglePlay() {
+    if (!heroVideo) return;
+    if (heroVideo.paused) {
+      userPaused = false;
+      heroVideo.play?.().catch(() => {});
+    } else {
+      userPaused = true;
+      heroVideo.pause?.();
+    }
+    updateVideoUi();
+  }
+
+  function toggleMute() {
+    if (!heroVideo) return;
+    if (heroVideo.muted) {
+      heroVideo.muted = false;
+      if (!hasUnmutedOnce) {
+        heroVideo.currentTime = 0;
+        hasUnmutedOnce = true;
+      }
+      userPaused = false;
+      heroVideo.play?.().catch(() => {});
+    } else {
+      heroVideo.muted = true;
+    }
+    updateVideoUi();
+  }
+
+  if (heroVideo) {
+    if (prefersReducedMotion) {
+      heroVideo.removeAttribute("autoplay");
+      heroVideo.pause?.();
+    }
+    updateVideoUi();
+
+    heroVideo.addEventListener("click", toggleMute);
+    heroVideo.addEventListener("play", updateVideoUi);
+    heroVideo.addEventListener("pause", updateVideoUi);
+    heroVideo.addEventListener("timeupdate", () => {
+      if (!progressBar || !Number.isFinite(heroVideo.duration) || heroVideo.duration <= 0) {
+        return;
+      }
+      const pct = Math.min(100, (heroVideo.currentTime / heroVideo.duration) * 100);
+      progressBar.style.width = `${pct.toFixed(1)}%`;
+    });
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          videoInView = entries.some((entry) => entry.isIntersecting);
+          syncHeroPlayback();
+        },
+        { threshold: 0.08 }
+      );
+      io.observe(heroVideo);
+    }
+    document.addEventListener("visibilitychange", syncHeroPlayback);
+  }
+
+  playBtn?.addEventListener("click", togglePlay);
+  muteBtn?.addEventListener("click", toggleMute);
 
   // Copy SHA-256 checksum
   const copyBtn = document.getElementById("copy-sha-btn");
@@ -200,64 +284,9 @@
   closeQrBtn?.addEventListener("click", closeQr);
   qrBackdrop?.addEventListener("click", closeQr);
 
-  // Launch film cinema modal
-  const filmModal = document.getElementById("film-modal");
-  const openFilmBtn = document.getElementById("open-film-btn");
-  const closeFilmBtn = document.getElementById("close-film-btn");
-  const filmBackdrop = document.getElementById("film-backdrop");
-  const filmVideo = document.getElementById("film-video");
-
-  // Pause ambient hero video when scrolled offscreen, tab hidden, or cinema modal open
-  // so CPU/GPU decode drops to zero while reading the rest of the page.
-  const heroBgVideo = document.querySelector(".hero-bg-video");
-  let heroInView = true;
-
-  function syncHeroVideoPlayback() {
-    if (!heroBgVideo) return;
-    const modalOpen = Boolean(filmModal && !filmModal.hidden);
-    if (heroInView && !document.hidden && !modalOpen) {
-      heroBgVideo.play?.().catch(() => {});
-    } else {
-      heroBgVideo.pause?.();
-    }
-  }
-
-  if (heroBgVideo && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        heroInView = entries.some((entry) => entry.isIntersecting);
-        syncHeroVideoPlayback();
-      },
-      { threshold: 0.05 }
-    );
-    io.observe(heroBgVideo);
-  }
-  document.addEventListener("visibilitychange", syncHeroVideoPlayback);
-
-  function openFilm() {
-    if (!filmModal) return;
-    filmModal.hidden = false;
-    syncHeroVideoPlayback();
-    closeFilmBtn?.focus();
-    filmVideo?.play?.().catch(() => {});
-  }
-
-  function closeFilm() {
-    if (!filmModal) return;
-    filmVideo?.pause?.();
-    filmModal.hidden = true;
-    syncHeroVideoPlayback();
-    openFilmBtn?.focus();
-  }
-
-  openFilmBtn?.addEventListener("click", openFilm);
-  closeFilmBtn?.addEventListener("click", closeFilm);
-  filmBackdrop?.addEventListener("click", closeFilm);
-
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      if (qrModal && !qrModal.hidden) closeQr();
-      if (filmModal && !filmModal.hidden) closeFilm();
+    if (event.key === "Escape" && qrModal && !qrModal.hidden) {
+      closeQr();
     }
   });
 })();
