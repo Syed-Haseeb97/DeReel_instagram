@@ -25,9 +25,9 @@
     "name": "DeReel",
     "operatingSystem": "Android 7.0+",
     "applicationCategory": "SocialNetworkingApplication",
-    "softwareVersion": "0.2.0",
+    "softwareVersion": "0.3.0",
     "url": "https://dereel-4of.pages.dev/",
-    "downloadUrl": "https://github.com/Syed-Haseeb97/DeReel_instagram/releases/download/v0.2.0/DeReel-v0.2.0.apk",
+    "downloadUrl": "https://github.com/Syed-Haseeb97/DeReel_instagram/releases/download/v0.3.0/DeReel-v0.3.0.apk",
     "description": "A distraction-free Android client for Instagram that keeps DMs, Stories, people search, notifications, and profiles while blocking the Home feed and endless Reels.",
     "offers": {
       "@type": "Offer",
@@ -52,12 +52,13 @@
         <a href="#why">Why</a>
         <a href="#features">Features</a>
         <a href="#install">Install</a>
-        <a class="nav-download" data-download-link href="https://github.com/Syed-Haseeb97/DeReel_instagram/releases/download/v0.2.0/DeReel-v0.2.0.apk">Get APK</a>
+        <a class="nav-download" data-download-link href="https://github.com/Syed-Haseeb97/DeReel_instagram/releases/download/v0.3.0/DeReel-v0.3.0.apk">Get APK</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
+    <section class="hero-wrap">
     <section class="hero container">
       <div class="hero-copy">
         <h1>Keep the people.<br />Lose the scroll.</h1>
@@ -68,8 +69,8 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn-primary" data-download-link href="https://github.com/Syed-Haseeb97/DeReel_instagram/releases/download/v0.2.0/DeReel-v0.2.0.apk">
-            Download DeReel <span data-version-label>v0.2.0</span>
+          <a class="btn-primary" data-download-link href="https://github.com/Syed-Haseeb97/DeReel_instagram/releases/download/v0.3.0/DeReel-v0.3.0.apk">
+            Download DeReel <span data-version-label>v0.3.0</span>
           </a>
           <button class="btn-ghost" type="button" id="open-qr-btn">
             Install via QR
@@ -77,7 +78,7 @@
         </div>
 
         <p class="hero-meta">
-          <span data-size-label>11.9 MB</span> APK &nbsp;·&nbsp; <span data-min-android>Android 7.0+</span> &nbsp;·&nbsp; Sign in directly with Instagram
+          <span data-size-label>1.8 MB</span> APK &nbsp;·&nbsp; <span data-min-android>Android 7.0+</span> &nbsp;·&nbsp; Signed release · Sign in with Instagram
         </p>
       </div>
 
@@ -85,12 +86,12 @@
         <div class="phone-frame">
           <div class="phone-notch" aria-hidden="true"></div>
           <div class="phone-status" aria-hidden="true">
-            <span>9:41</span>
+            <span>10:04</span>
             <span class="phone-status-dots">5G · 84%</span>
           </div>
 
           <div class="phone-viewport" id="phone-viewport">
-            <!-- Screen: Home -->
+            <!-- Screen: Home (default active) -->
             <div class="app-screen" data-screen="home">
               <div class="app-home-header">
                 <div class="app-home-brand">
@@ -98,6 +99,13 @@
                   <span>DeReel</span>
                 </div>
                 <span class="app-dots" aria-hidden="true">⋮</span>
+              </div>
+              <div class="home-banner">
+                <img src="./assets/home_night.jpg" alt="" />
+                <div class="home-banner-copy">
+                  <small>LATE NIGHT</small>
+                  <strong>It's late, Alex. Reply and sleep?</strong>
+                </div>
               </div>
               <div class="app-stories-label">Stories</div>
               <div class="app-stories-row">
@@ -118,9 +126,43 @@
                   <small>sam</small>
                 </div>
               </div>
-              <div class="app-home-quiet">
-                <p>No feed. No suggested reels.</p>
-                <span>Open DMs below whenever you're ready.</span>
+              <div class="focus-ring-card">
+                <div class="ring-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 100 100">
+                    <defs>
+                      <linearGradient id="igRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FCAF45" />
+                        <stop offset="45%" stop-color="#E1306C" />
+                        <stop offset="100%" stop-color="#833AB4" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="39" class="ring-track" />
+                    <circle cx="50" cy="50" r="39" class="ring-fill" />
+                  </svg>
+                  <div class="ring-center">
+                    <small>TODAY</small>
+                    <strong>14m</strong>
+                    <span>in DeReel</span>
+                  </div>
+                </div>
+                <div class="ring-meta">
+                  <div class="ring-grade">
+                    <span class="grade-pill">A</span>
+                    <div><strong>Focus grade</strong><small>60m calm pace</small></div>
+                  </div>
+                  <div class="ring-saves">
+                    <strong><i class="save-dot"></i>4</strong>
+                    <span>rabbit holes stopped</span>
+                  </div>
+                </div>
+              </div>
+              <div class="fact-card-mini">
+                <img src="./assets/fact_card_bg.jpg" alt="" />
+                <div class="fact-card-inner">
+                  <small>DAILY FACT · AGES 18–24</small>
+                  <strong>50% of Instagram</strong>
+                  <p>Half of all time in Instagram goes to Reels — not friends.</p>
+                </div>
               </div>
             </div>
 
@@ -144,8 +186,8 @@
               <p class="app-quiet-note">Posts, tags, and explore grids stay hidden here.</p>
             </div>
 
-            <!-- Screen: DMs (default active) -->
-            <div class="app-screen" data-screen="dms">
+            <!-- Screen: DMs -->
+            <div class="app-screen" data-screen="dms" hidden>
               <div class="app-ig-header">
                 <strong>Messages</strong>
                 <span>Requests</span>
@@ -236,7 +278,7 @@
           </div>
 
           <div class="phone-bottom-bar" role="tablist" aria-label="Preview navigation">
-            <button type="button" class="tab-btn" data-tab="home" role="tab" aria-selected="false">
+            <button type="button" class="tab-btn is-active" data-tab="home" role="tab" aria-selected="true">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6.5H9V21H4a1 1 0 0 1-1-1z"/></svg>
               <span>Home</span>
             </button>
@@ -244,7 +286,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
               <span>Search</span>
             </button>
-            <button type="button" class="tab-btn is-active" data-tab="dms" role="tab" aria-selected="true">
+            <button type="button" class="tab-btn" data-tab="dms" role="tab" aria-selected="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-9.5 15-1.8-8.2zM9.7 11.8L21 5"/></svg>
               <span>DMs</span>
             </button>
@@ -260,6 +302,7 @@
         </div>
         <p class="device-caption">Tap the bottom bar inside the preview to explore each screen.</p>
       </div>
+    </section>
     </section>
 
     <section class="editorial-band container" id="why">
@@ -287,10 +330,17 @@
 
       <div class="feature-rows">
         <article class="feature-row">
-          <h3>Native Stories tray, zero Home feed</h3>
+          <h3>Atmospheric Home &amp; Stories tray</h3>
           <p>
-            Friends' Story rings appear cleanly on DeReel's Home screen — unseen sunset rings, green Close Friends
-            rings, and seen states — pulled from your logged-in session without ever loading the Home feed underneath.
+            Time-aware greetings sit over dusk and dawn artwork alongside friends' Story rings — unseen sunset rings,
+            green Close Friends rings, and seen states — without ever loading the Home feed underneath.
+          </p>
+        </article>
+        <article class="feature-row">
+          <h3>Circular screen-time ring &amp; shield count</h3>
+          <p>
+            A quiet Instagram-sunset progress ring shows your real DeReel minutes today, your focus grade,
+            and every rabbit hole DeReel blocked — paired with one rotating age-tailored daily fact.
           </p>
         </article>
         <article class="feature-row">
@@ -308,13 +358,6 @@
           </p>
         </article>
         <article class="feature-row">
-          <h3>One-press Back to Home</h3>
-          <p>
-            DMs sit right in the center of the bottom bar. Pressing Back from DMs, Search, Activity, your Profile,
-            or a Story opened from Home takes you straight back to Home.
-          </p>
-        </article>
-        <article class="feature-row">
           <h3>No duplicate mobile-web chrome</h3>
           <p>
             Instagram tabs run full-screen in pure OLED black or white, with Instagram's redundant bottom bar,
@@ -322,10 +365,10 @@
           </p>
         </article>
         <article class="feature-row">
-          <h3>Private sign-in, silent updates</h3>
+          <h3>Signed releases &amp; silent updates</h3>
           <p>
-            You sign in directly inside Instagram's WebView — no credentials leave your device and no third-party
-            servers sit in between. Newer APK releases download silently and prompt once to restart.
+            Sign in directly inside Instagram's WebView — no credentials leave your phone and nothing passes through
+            third-party servers. Signed, R8-minified updates (~1.8 MB) download silently and prompt once to restart.
           </p>
         </article>
       </div>
@@ -383,7 +426,7 @@
       <ol class="install-steps">
         <li>
           <strong>Download the APK</strong>
-          <p>Tap the button below to grab <code data-apk-name>DeReel-v0.2.0.apk</code> (<span data-size-label>11.9 MB</span>).</p>
+          <p>Tap the button below to grab <code data-apk-name>DeReel-v0.3.0.apk</code> (<span data-size-label>1.8 MB</span>).</p>
         </li>
         <li>
           <strong>Allow install once</strong>
@@ -400,21 +443,21 @@
           <div class="download-title">
             <img src="./assets/dereel-mark.svg" alt="" width="40" height="40" />
             <div>
-              <strong>DeReel for Android <span data-version-label>v0.2.0</span></strong>
-              <span data-min-android>Android 7.0+</span> · <span data-size-label>11.9 MB</span> · <span data-date-label>2026-12-28</span>
+              <strong>DeReel for Android <span data-version-label>v0.3.0</span></strong>
+              <span data-min-android>Android 7.0+</span> · <span data-size-label>1.8 MB</span> · <span data-date-label>2026-12-28</span>
             </div>
           </div>
           <div class="checksum-row">
             <span class="checksum-label">SHA-256</span>
-            <code id="sha256-value" data-sha256>016ff00d2c08381666c4bca3a0780a054a1d41968ec5b093272fb40f3085c641</code>
+            <code id="sha256-value" data-sha256>6d12477c13d27871d184d38ed63b02597c6726a51594e020eaf5408aaf542d20</code>
             <button type="button" class="copy-btn" id="copy-sha-btn">Copy</button>
           </div>
         </div>
         <div class="download-panel-actions">
-          <a class="btn-primary" data-download-link href="https://github.com/Syed-Haseeb97/DeReel_instagram/releases/download/v0.2.0/DeReel-v0.2.0.apk">
+          <a class="btn-primary" data-download-link href="https://github.com/Syed-Haseeb97/DeReel_instagram/releases/download/v0.3.0/DeReel-v0.3.0.apk">
             Download APK
           </a>
-          <a class="btn-ghost" data-release-link href="https://github.com/Syed-Haseeb97/DeReel_instagram/releases/tag/v0.2.0">
+          <a class="btn-ghost" data-release-link href="https://github.com/Syed-Haseeb97/DeReel_instagram/releases/tag/v0.3.0">
             All releases
           </a>
         </div>
@@ -443,7 +486,7 @@
       <div class="qr-box">
         <img id="qr-image" alt="QR code to download DeReel APK" width="220" height="220" />
       </div>
-      <p class="qr-caption">Opens the direct download for <span data-version-label>v0.2.0</span> (<span data-size-label>11.9 MB</span>).</p>
+      <p class="qr-caption">Opens the direct download for <span data-version-label>v0.3.0</span> (<span data-size-label>1.8 MB</span>).</p>
     </div>
   </div>
 
