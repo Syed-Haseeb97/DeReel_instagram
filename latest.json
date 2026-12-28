@@ -1,12 +1,12 @@
 {
-  "version": "0.3.0",
-  "tag": "v0.3.0",
-  "apkName": "DeReel-v0.3.0.apk",
-  "downloadUrl": "https://github.com/Syed-Haseeb97/DeReel_instagram/releases/download/v0.3.0/DeReel-v0.3.0.apk",
-  "releaseUrl": "https://github.com/Syed-Haseeb97/DeReel_instagram/releases/tag/v0.3.0",
-  "sizeBytes": 1835167,
-  "sizeLabel": "1.8 MB",
+  "version": "0.3.1",
+  "tag": "v0.3.1",
+  "apkName": "DeReel-v0.3.1.apk",
+  "downloadUrl": "https://github.com/Syed-Haseeb97/DeReel_instagram/releases/download/v0.3.1/DeReel-v0.3.1.apk",
+  "releaseUrl": "https://github.com/Syed-Haseeb97/DeReel_instagram/releases/tag/v0.3.1",
+  "sizeBytes": 2345803,
+  "sizeLabel": "2.2 MB",
   "minAndroid": "Android 7.0+",
-  "sha256": "6d12477c13d27871d184d38ed63b02597c6726a51594e020eaf5408aaf542d20",
+  "sha256": "f40c70a11db75601aa5b6f945114c8003fe3983b820fd90febcd97fea04cd57f",
   "publishedAt": "2026-12-28"
 }
