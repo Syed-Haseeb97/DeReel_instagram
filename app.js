@@ -152,15 +152,15 @@
     if (!heroVideo) return;
     const paused = heroVideo.paused;
     if (iconPlay && iconPause) {
-      iconPlay.hidden = !paused;
-      iconPause.hidden = paused;
+      iconPlay.toggleAttribute("hidden", !paused);
+      iconPause.toggleAttribute("hidden", paused);
     }
     playBtn?.setAttribute("aria-label", paused ? "Play video" : "Pause video");
 
     const muted = heroVideo.muted;
     if (iconMuted && iconUnmuted) {
-      iconMuted.hidden = !muted;
-      iconUnmuted.hidden = muted;
+      iconMuted.toggleAttribute("hidden", !muted);
+      iconUnmuted.toggleAttribute("hidden", muted);
     }
     muteBtn?.setAttribute("aria-pressed", String(muted));
     muteBtn?.setAttribute(
