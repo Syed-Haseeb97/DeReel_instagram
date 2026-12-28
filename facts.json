@@ -1,0 +1,30 @@
+[
+  {
+    "id": "r-teens-focus",
+    "stat": "3.5+ hrs saved",
+    "body": "Most people between 13 and 17 lose hours every evening to autoplay clips. Checking DMs on purpose buys that time back.",
+    "source": "Youth media studies",
+    "ageGroups": ["13-17"]
+  },
+  {
+    "id": "r-18-24-check",
+    "stat": "80+ unlocks/day",
+    "body": "Young adults check their phones dozens of times daily — usually for a message that takes ten seconds to answer.",
+    "source": "Phone habits research",
+    "ageGroups": ["18-24", "25-34"]
+  },
+  {
+    "id": "r-all-quiet",
+    "stat": "Finite beats endless",
+    "body": "When an app actually ends, your brain relaxes instead of chasing the next random swipe.",
+    "source": "Digital wellbeing",
+    "ageGroups": ["all"]
+  },
+  {
+    "id": "r-35-presence",
+    "stat": "100% present",
+    "body": "Putting feeds away around family and friends is the fastest way to feel rested without buying a new phone.",
+    "source": "Attention research",
+    "ageGroups": ["35+", "all"]
+  }
+]
