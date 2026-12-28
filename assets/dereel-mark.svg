@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="DeReel logo">
+  <defs>
+    <linearGradient id="dr-base" x1="18" y1="102" x2="82" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFDC80"/>
+      <stop offset="0.18" stop-color="#FCAF45"/>
+      <stop offset="0.40" stop-color="#F56040"/>
+      <stop offset="0.62" stop-color="#E1306C"/>
+      <stop offset="0.82" stop-color="#C13584"/>
+      <stop offset="1" stop-color="#833AB4"/>
+    </linearGradient>
+    <radialGradient id="dr-gold" cx="28" cy="102" r="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE173"/>
+      <stop offset="0.32" stop-color="#F77737" stop-opacity="0.87"/>
+      <stop offset="0.62" stop-color="#FD1D1D" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#E1306C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dr-violet" cx="10" cy="10" r="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#405DE6"/>
+      <stop offset="0.34" stop-color="#833AB4" stop-opacity="0.80"/>
+      <stop offset="0.68" stop-color="#C13584" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#E1306C" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="dr-clip">
+      <rect width="108" height="108" rx="26"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#dr-clip)">
+    <rect width="108" height="108" fill="url(#dr-base)"/>
+    <rect width="108" height="108" fill="url(#dr-gold)"/>
+    <rect width="108" height="108" fill="url(#dr-violet)"/>
+    <rect x="20" y="20" width="68" height="68" rx="18" fill="none" stroke="#FFFFFF" stroke-width="7.2" stroke-linejoin="round"/>
+    <path d="M40.5,37.5 H50.2 C61.2,37.5 68.2,44.2 68.2,54.5 C68.2,64.8 61.2,71.5 50.2,71.5 H40.5 Z" fill="none" stroke="#FFFFFF" stroke-width="7.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="72.5" cy="34.5" r="4.3" fill="#FFFFFF"/>
+  </g>
+</svg>

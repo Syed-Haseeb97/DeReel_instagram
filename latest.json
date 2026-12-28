@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "tag": "v0.2.0",
+  "apkName": "DeReel-v0.2.0.apk",
+  "downloadUrl": "https://github.com/Syed-Haseeb97/DeReel_instagram/releases/download/v0.2.0/DeReel-v0.2.0.apk",
+  "releaseUrl": "https://github.com/Syed-Haseeb97/DeReel_instagram/releases/tag/v0.2.0",
+  "sizeBytes": 12499871,
+  "sizeLabel": "11.9 MB",
+  "minAndroid": "Android 7.0+",
+  "sha256": "016ff00d2c08381666c4bca3a0780a054a1d41968ec5b093272fb40f3085c641",
+  "publishedAt": "2026-12-28"
+}
