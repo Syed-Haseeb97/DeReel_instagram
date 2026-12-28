@@ -207,9 +207,37 @@
   const filmBackdrop = document.getElementById("film-backdrop");
   const filmVideo = document.getElementById("film-video");
 
+  // Pause ambient hero video when scrolled offscreen, tab hidden, or cinema modal open
+  // so CPU/GPU decode drops to zero while reading the rest of the page.
+  const heroBgVideo = document.querySelector(".hero-bg-video");
+  let heroInView = true;
+
+  function syncHeroVideoPlayback() {
+    if (!heroBgVideo) return;
+    const modalOpen = Boolean(filmModal && !filmModal.hidden);
+    if (heroInView && !document.hidden && !modalOpen) {
+      heroBgVideo.play?.().catch(() => {});
+    } else {
+      heroBgVideo.pause?.();
+    }
+  }
+
+  if (heroBgVideo && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        heroInView = entries.some((entry) => entry.isIntersecting);
+        syncHeroVideoPlayback();
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(heroBgVideo);
+  }
+  document.addEventListener("visibilitychange", syncHeroVideoPlayback);
+
   function openFilm() {
     if (!filmModal) return;
     filmModal.hidden = false;
+    syncHeroVideoPlayback();
     closeFilmBtn?.focus();
     filmVideo?.play?.().catch(() => {});
   }
@@ -218,6 +246,7 @@
     if (!filmModal) return;
     filmVideo?.pause?.();
     filmModal.hidden = true;
+    syncHeroVideoPlayback();
     openFilmBtn?.focus();
   }
 
