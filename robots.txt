@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dereel-4of.pages.dev/sitemap.xml
