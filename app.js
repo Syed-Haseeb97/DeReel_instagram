@@ -1,6 +1,9 @@
 (() => {
   "use strict";
 
+  const PUBLIC_RELEASE_API =
+    "https://api.github.com/repos/Syed-Haseeb97/DeReel_instagram/releases/latest";
+
   const tabButtons = document.querySelectorAll(".tab-btn");
   const screens = document.querySelectorAll(".app-screen");
 
@@ -45,57 +48,115 @@
     });
   }
 
-  // Hydrate latest release details from latest.json
+  // Hydrate all version labels, APK size, date, SHA-256, links, and QR target.
   let activeDownloadUrl =
     document.querySelector("[data-download-link]")?.getAttribute("href") || "";
 
-  fetch("./latest.json", { cache: "no-store" })
-    .then((res) => (res.ok ? res.json() : null))
-    .then((meta) => {
-      if (!meta || !meta.downloadUrl) return;
-      activeDownloadUrl = meta.downloadUrl;
-      document.querySelectorAll("[data-download-link]").forEach((a) => {
-        a.setAttribute("href", meta.downloadUrl);
-      });
-      if (meta.releaseUrl) {
-        document.querySelectorAll("[data-release-link]").forEach((a) => {
-          a.setAttribute("href", meta.releaseUrl);
-        });
-      }
-      if (meta.tag) {
-        document.querySelectorAll("[data-version-label]").forEach((el) => {
-          el.textContent = meta.tag;
-        });
-      }
-      if (meta.apkName) {
-        document.querySelectorAll("[data-apk-name]").forEach((el) => {
-          el.textContent = meta.apkName;
-        });
-      }
-      if (meta.sizeLabel) {
-        document.querySelectorAll("[data-size-label]").forEach((el) => {
-          el.textContent = meta.sizeLabel;
-        });
-      }
-      if (meta.minAndroid) {
-        document.querySelectorAll("[data-min-android]").forEach((el) => {
-          el.textContent = meta.minAndroid;
-        });
-      }
-      if (meta.publishedAt) {
-        document.querySelectorAll("[data-date-label]").forEach((el) => {
-          el.textContent = meta.publishedAt;
-        });
-      }
-      if (meta.sha256) {
-        document.querySelectorAll("[data-sha256]").forEach((el) => {
-          el.textContent = meta.sha256;
-        });
-      }
-    })
-    .catch(() => {
-      // Static HTML defaults remain intact if offline.
+  function formatMegabytes(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return "";
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function extractSha256(asset, releaseBody) {
+    const digest = typeof asset?.digest === "string" ? asset.digest : "";
+    if (digest.toLowerCase().startsWith("sha256:")) {
+      const hex = digest.slice(7).trim();
+      if (/^[a-fA-F0-9]{64}$/.test(hex)) return hex.toLowerCase();
+    }
+    const body = typeof releaseBody === "string" ? releaseBody : "";
+    const match = body.match(/sha-?256[:\s`]+([a-fA-F0-9]{64})/i);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function applyReleaseMetadata(meta) {
+    if (!meta || !meta.downloadUrl) return;
+    activeDownloadUrl = meta.downloadUrl;
+    document.querySelectorAll("[data-download-link]").forEach((a) => {
+      a.setAttribute("href", meta.downloadUrl);
     });
+    if (meta.releaseUrl) {
+      document.querySelectorAll("[data-release-link]").forEach((a) => {
+        a.setAttribute("href", meta.releaseUrl);
+      });
+    }
+    if (meta.tag) {
+      document.querySelectorAll("[data-version-label]").forEach((el) => {
+        el.textContent = meta.tag;
+      });
+    }
+    if (meta.apkName) {
+      document.querySelectorAll("[data-apk-name]").forEach((el) => {
+        el.textContent = meta.apkName;
+      });
+    }
+    if (meta.sizeLabel) {
+      document.querySelectorAll("[data-size-label]").forEach((el) => {
+        el.textContent = meta.sizeLabel;
+      });
+    }
+    if (meta.minAndroid) {
+      document.querySelectorAll("[data-min-android]").forEach((el) => {
+        el.textContent = meta.minAndroid;
+      });
+    }
+    if (meta.publishedAt) {
+      document.querySelectorAll("[data-date-label]").forEach((el) => {
+        el.textContent = meta.publishedAt;
+      });
+    }
+    if (meta.sha256) {
+      document.querySelectorAll("[data-sha256]").forEach((el) => {
+        el.textContent = meta.sha256;
+      });
+    }
+  }
+
+  async function syncLatestRelease() {
+    // 1. Apply bundled latest.json immediately for instant paint.
+    try {
+      const localRes = await fetch("./latest.json", { cache: "no-store" });
+      if (localRes.ok) applyReleaseMetadata(await localRes.json());
+    } catch {
+      // Static HTML defaults remain intact if offline.
+    }
+
+    // 2. Fetch live GitHub Releases so any newly published v* tag updates every
+    //    version badge, file size, date, checksum, download link, and QR code
+    //    automatically — with zero website rebuild or redeploy required.
+    try {
+      const ghRes = await fetch(PUBLIC_RELEASE_API, {
+        headers: { Accept: "application/vnd.github+json" },
+        cache: "no-store",
+      });
+      if (!ghRes.ok) return;
+      const release = await ghRes.json();
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      const apkAsset = assets.find(
+        (a) =>
+          typeof a?.name === "string" &&
+          a.name.toLowerCase().endsWith(".apk") &&
+          typeof a?.browser_download_url === "string" &&
+          a.browser_download_url.startsWith("https://")
+      );
+      if (!apkAsset || !release.tag_name) return;
+
+      applyReleaseMetadata({
+        tag: release.tag_name,
+        apkName: apkAsset.name,
+        downloadUrl: apkAsset.browser_download_url,
+        releaseUrl: release.html_url || "",
+        sizeLabel: formatMegabytes(Number(apkAsset.size)),
+        publishedAt: typeof release.published_at === "string"
+          ? release.published_at.slice(0, 10)
+          : "",
+        sha256: extractSha256(apkAsset, release.body),
+      });
+    } catch {
+      // Keep latest.json / static defaults if GitHub API is unreachable.
+    }
+  }
+
+  syncLatestRelease();
 
   // Copy SHA-256 checksum
   const copyBtn = document.getElementById("copy-sha-btn");
