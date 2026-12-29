@@ -131,6 +131,29 @@
   syncLatestRelease();
   syncStarCount();
 
+  // Progressive section reveals; content remains visible if observers are unavailable.
+  if (!(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches || false) && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("reveal-ready");
+    const revealTargets = document.querySelectorAll(
+      ".editorial-band, .section-head, .feature-row, .compare-col, .install-steps li, .download-panel"
+    );
+    revealTargets.forEach((element, index) => {
+      element.classList.add("reveal");
+      if (element.classList.contains("feature-row")) {
+        element.style.transitionDelay = `${(index % 2) * 90}ms`;
+      }
+    });
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    revealTargets.forEach((element) => revealObserver.observe(element));
+  }
+
   // Inline hero launch video controls + GPU/battery-friendly visibility pause
   const heroVideo = document.getElementById("hero-film-video");
   const playBtn = document.getElementById("film-toggle-play");
@@ -290,3 +313,5 @@
     }
   });
 })();
+
+document.head.appendChild(Object.assign(document.createElement("script"), { src: "./fx.js" }));
