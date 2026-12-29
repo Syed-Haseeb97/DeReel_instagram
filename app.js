@@ -313,3 +313,5 @@
     }
   });
 })();
+
+document.head.appendChild(Object.assign(document.createElement("script"), { src: "./fx.js" }));
