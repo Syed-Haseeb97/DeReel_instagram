@@ -132,7 +132,7 @@
   syncStarCount();
 
   // Progressive section reveals; content remains visible if observers are unavailable.
-  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+  if (!(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches || false) && "IntersectionObserver" in window) {
     document.documentElement.classList.add("reveal-ready");
     const revealTargets = document.querySelectorAll(
       ".editorial-band, .section-head, .feature-row, .compare-col, .install-steps li, .download-panel"
